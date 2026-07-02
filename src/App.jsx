@@ -30,7 +30,7 @@ function App() {
         console.error("Hiba történt az adatlekérés során:", error);
         setLoading(false);
       });
-  }, []); // Az üres tömb biztosítja, hogy csak egyszer fusson le az oldal betöltésekor
+  }, []);
 
   if (loading) return <p>Betöltés...</p>;
 
@@ -43,7 +43,7 @@ function App() {
           <img src={viteLogo} className="vite" alt="Vite logo" />
         </div>
         <div>
-          <h1>Kipróbálom 2 {adatok.statusz}</h1>
+          <h1>Kipróbálom 3 {adatok.statusz}</h1>
           <p>
             Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
           </p>
