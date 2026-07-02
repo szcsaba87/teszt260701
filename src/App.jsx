@@ -9,10 +9,25 @@ function App() {
   const [adatok, setAdatok] = useState(null)
   const [loading, setLoading] = useState(true)
 
+  const sqltest = async () => {
+    const backendUrl = "https://teszt060702.onrender.com/api/sql";
+
+    try {
+      const response = await fetch(backendUrl);
+      const data = await response.json();
+
+      console.log("SQL");
+      console.log(typeof data);
+      console.log(data);
+    } catch (error) {
+      console.error("Hiba történt az adatlekérés során:", error);
+    }
+  };
+
+
+
 
   useEffect(() => {
-    // Ha helyileg fut a FastAPI, akkor ez az URL. 
-    // Ha ezt is feltöltöd Renderre, akkor a Renderes backend URL-re kell cserélni!
     // const backendUrl = "http://127.0.0.1:8000/api/adatok";
     const backendUrl= "https://teszt060702.onrender.com/api/adatok";
 
@@ -31,6 +46,8 @@ function App() {
         setLoading(false);
       });
   }, []);
+  
+
 
   if (loading) return <p>Betöltés...</p>;
 
@@ -51,7 +68,10 @@ function App() {
         <button
           type="button"
           className="counter"
-          onClick={() => setCount((count) => count + 1)}
+          onClick={() => {
+            setCount((count) => count + 1);
+            sqltest();
+          }}
         >
           Count is {count}
         </button>
