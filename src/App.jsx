@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import heroImg from './assets/hero.png'
@@ -6,6 +6,33 @@ import './App.css'
 
 function App() {
   const [count, setCount] = useState(0)
+  const [adatok, setAdatok] = useState(null)
+  const [loading, setLoading] = useState(true)
+
+
+  useEffect(() => {
+    // Ha helyileg fut a FastAPI, akkor ez az URL. 
+    // Ha ezt is feltöltöd Renderre, akkor a Renderes backend URL-re kell cserélni!
+    // const backendUrl = "http://127.0.0.1:8000/api/adatok";
+    const backendUrl= "https://teszt060702.onrender.com/api/adatok";
+
+    fetch(backendUrl)
+      .then(response => response.json())
+      .then(data => {
+        setAdatok(data);
+        setLoading(false);
+        console.log("Teszt");
+        console.log(data)
+        console.log(typeof(data)) //object
+      })
+
+      .catch(error => {
+        console.error("Hiba történt az adatlekérés során:", error);
+        setLoading(false);
+      });
+  }, []); // Az üres tömb biztosítja, hogy csak egyszer fusson le az oldal betöltésekor
+
+  if (loading) return <p>Betöltés...</p>;
 
   return (
     <>
@@ -16,7 +43,7 @@ function App() {
           <img src={viteLogo} className="vite" alt="Vite logo" />
         </div>
         <div>
-          <h1>Kipróbálom 2</h1>
+          <h1>Kipróbálom 2 {adatok.statusz}</h1>
           <p>
             Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
           </p>
